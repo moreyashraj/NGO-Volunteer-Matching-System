@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ConnectNGO — Matches Made for Impact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,800;1,300;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4C14 4 5 9.5 5 16.5C5 20.642 9.134 24 14 24C18.866 24 23 20.642 23 16.5C23 9.5 14 4 14 4Z" fill="var(--accent)"/><circle cx="14" cy="16" r="4" fill="var(--bg)"/></svg>
+      <span class="brand-name">Connect<em>NGO</em></span>
+    </div>
+    <div class="user-controls" id="user-controls">
+      <span id="current-user-name"></span>
+      <button onclick="app.logout()" class="btn-ghost">Sign out</button>
+    </div>
+  </nav>
+
+  <!-- CITY DATALIST -->
+  <datalist id="city-list">
+    <option value="New York"/><option value="Los Angeles"/><option value="Chicago"/>
+    <option value="Houston"/><option value="Phoenix"/><option value="Philadelphia"/>
+    <option value="San Antonio"/><option value="San Diego"/><option value="Dallas"/>
+    <option value="San Jose"/><option value="Austin"/><option value="San Francisco"/>
+    <option value="Seattle"/><option value="Denver"/><option value="Washington"/>
+    <option value="Boston"/><option value="Miami"/><option value="Atlanta"/>
+    <option value="London"/><option value="Toronto"/>
+  </datalist>
+
+  <main id="app-container">
+
+    <!-- ── LOGIN ── -->
+    <section id="view-login" class="view active">
+      <div class="auth-wrap">
+        <div class="auth-hero">
+          <div class="hero-badge">For Good</div>
+          <h1>Connecting<br/><em>compassion</em><br/>with cause.</h1>
+          <p>A platform where NGOs find the volunteers they need, and volunteers find their purpose.</p>
+          <div class="hero-stats">
+            <div class="stat"><span>2,400+</span><label>NGOs</label></div>
+            <div class="stat"><span>18k+</span><label>Volunteers</label></div>
+            <div class="stat"><span>94%</span><label>Match rate</label></div>
+          </div>
+        </div>
+        <div class="auth-form card">
+          <h2>Welcome back</h2>
+          <p class="form-sub">Login to continue your impact.</p>
+          <div class="field">
+            <label>Email address</label>
+            <input type="email" id="login-email" placeholder="you@example.com"/>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="••••••••"/>
+          </div>
+          <button onclick="app.login()" class="btn-primary w100">Login</button>
+          <div class="divider"><span>or</span></div>
+          <button onclick="app.renderView('view-signup')" class="btn-outline w100">Create new account</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SIGNUP ── -->
+    <section id="view-signup" class="view">
+      <div class="auth-wrap">
+        <div class="auth-hero">
+          <div class="hero-badge">Join Us</div>
+          <h1>Be the<br/><em>change</em><br/>you seek.</h1>
+          <p>Whether you lead an NGO or want to volunteer — this is where impact begins.</p>
+        </div>
+        <div class="auth-form card">
+          <h2>Create account</h2>
+          <p class="form-sub">Get started in under a minute.</p>
+          <div class="field">
+            <label>Full name</label>
+            <input type="text" id="signup-name" placeholder="Your name"/>
+          </div>
+          <div class="field">
+            <label>Email address</label>
+            <input type="email" id="signup-email" placeholder="you@example.com"/>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="signup-password" placeholder="Create a password"/>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Phone</label>
+              <input type="tel" id="signup-phone" placeholder="+1 234 567 8900"/>
+            </div>
+            <div class="field">
+              <label>City</label>
+              <input type="text" id="signup-location" list="city-list" placeholder="Your city"/>
+            </div>
+          </div>
+          <button onclick="app.signup()" class="btn-primary w100">Create Account</button>
+          <div class="divider"><span>or</span></div>
+          <button onclick="app.renderView('view-login')" class="btn-outline w100">Login instead</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SUCCESS ── -->
+    <section id="view-success" class="view">
+      <div class="success-wrap">
+        <div class="success-ring">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="40" r="38" stroke="var(--accent)" stroke-width="2" stroke-dasharray="240" class="ring-path"/>
+            <polyline points="25,42 36,53 56,30" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="check-path"/>
+          </svg>
+        </div>
+        <h2>You're in!</h2>
+        <p>Welcome to ConnectNGO. Let's find your role and make a difference.</p>
+        <button onclick="app.renderView('view-role')" class="btn-primary">Continue →</button>
+      </div>
+    </section>
+
+    <!-- ── ROLE ── -->
+    <section id="view-role" class="view">
+      <div class="role-wrap">
+        <div class="role-header">
+          <h2>How will you <em>show up</em> today?</h2>
+          <p>Choose your role — you can always switch later.</p>
+        </div>
+        <div class="role-cards">
+          <button class="role-card card" onclick="app.selectRole('ngo')">
+            <div class="role-icon">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="4" y="14" width="28" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M12 14V10a6 6 0 0 1 12 0v4" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="22" r="3" fill="currentColor"/></svg>
+            </div>
+            <h3>I represent an NGO</h3>
+            <p>Post your needs, describe urgency, and get matched with skilled volunteers.</p>
+            <span class="role-cta">Post a need →</span>
+          </button>
+          <button class="role-card card featured" onclick="app.selectRole('volunteer')">
+            <div class="role-icon">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="11" r="6" stroke="currentColor" stroke-width="2"/><path d="M6 30c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 24l2 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>I want to volunteer</h3>
+            <p>Share your skills and get AI-powered matches with NGOs that need you most.</p>
+            <span class="role-cta">Find opportunities →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── NGO DASHBOARD ── -->
+    <section id="view-ngo" class="view">
+      <div class="dashboard">
+        <aside class="sidebar card">
+          <div class="sidebar-title">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 9h6M9 6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Post a Need
+          </div>
+          <div class="field">
+            <label>Title</label>
+            <input type="text" id="need-title" placeholder="e.g. Weekend Teaching Camp"/>
+          </div>
+          <div class="field">
+            <label>Required Skills</label>
+            <div class="chip-group" id="need-skills">
+              <label class="chip"><input type="checkbox" value="Teaching"/><span>Teaching</span></label>
+              <label class="chip"><input type="checkbox" value="Medical assistance"/><span>Medical</span></label>
+              <label class="chip"><input type="checkbox" value="Food distribution"/><span>Food Aid</span></label>
+              <label class="chip"><input type="checkbox" value="Event management"/><span>Events</span></label>
+              <label class="chip"><input type="checkbox" value="Technical support"/><span>Tech</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Location</label>
+            <input type="text" id="need-location" list="city-list" placeholder="City"/>
+          </div>
+          <div class="field">
+            <label>Urgency</label>
+            <select id="need-urgency">
+              <option value="low">🟢 Low Priority</option>
+              <option value="medium">🟡 Medium Priority</option>
+              <option value="high">🔴 High Priority</option>
+            </select>
+          </div>
+          <button onclick="app.postNeed()" class="btn-primary w100">Publish Need</button>
+        </aside>
+
+        <div class="main-panel">
+          <div class="insights-card card">
+            <div class="insights-header">
+              <div class="pulse-dot"></div>
+              <span>AI Insights</span>
+            </div>
+            <p id="ngo-insights">Analysing platform data…</p>
+          </div>
+          <div class="panel-title">Your active needs & matches</div>
+          <div id="ngo-needs-list" class="items-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── VOLUNTEER DASHBOARD ── -->
+    <section id="view-volunteer" class="view">
+      <div class="dashboard">
+        <aside class="sidebar card">
+          <div class="sidebar-title">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M3 16c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Your Profile
+          </div>
+          <div class="field">
+            <label>Your Skills</label>
+            <div class="chip-group" id="vol-skills">
+              <label class="chip"><input type="checkbox" value="Teaching"/><span>Teaching</span></label>
+              <label class="chip"><input type="checkbox" value="Medical assistance"/><span>Medical</span></label>
+              <label class="chip"><input type="checkbox" value="Food distribution"/><span>Food Aid</span></label>
+              <label class="chip"><input type="checkbox" value="Event management"/><span>Events</span></label>
+              <label class="chip"><input type="checkbox" value="Technical support"/><span>Tech</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Why do you want to volunteer?</label>
+            <textarea id="vol-motivation" rows="3" placeholder="I want to give back because…"></textarea>
+          </div>
+          <div class="field">
+            <label>Your Location</label>
+            <input type="text" id="vol-location" list="city-list" placeholder="City"/>
+          </div>
+          <button onclick="app.updateProfile()" class="btn-primary w100">Update Profile</button>
+          <div class="insights-card card" style="margin-top:1.5rem;">
+            <div class="insights-header">
+              <div class="pulse-dot"></div>
+              <span>Smart Matching Active</span>
+            </div>
+            <p>We analyse your skills, location and platform urgency to show you the best matches.</p>
+          </div>
+        </aside>
+
+        <div class="main-panel">
+          <div class="panel-title">Recommended tasks for you</div>
+          <div id="vol-tasks-list" class="items-list"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
